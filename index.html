@@ -1,0 +1,808 @@
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#160d12" />
+    <title>برای بنیتا، با تمامِ حرف‌هایی که نگفته‌ام</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap");
+      :root {
+        --wine: #6f2638;
+        --wine2: #3b1725;
+        --gold: #d8b77c;
+        --paper: #f5ead7;
+        --ink: #46342f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        min-height: 100%;
+        background: #160d12;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        color: #f8eee4;
+        font-family: Vazirmatn, system-ui, sans-serif;
+        overflow-x: hidden;
+        background:
+          radial-gradient(
+            ellipse at 50% 28%,
+            rgba(126, 47, 67, 0.28),
+            transparent 42%
+          ),
+          radial-gradient(
+            ellipse at 15% 85%,
+            rgba(154, 103, 63, 0.1),
+            transparent 35%
+          ),
+          linear-gradient(145deg, #160d12, #24111b 55%, #120b10);
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0.14;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      }
+      main {
+        position: relative;
+        z-index: 1;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: clamp(22px, 5vw, 54px) 16px 38px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 0.28em;
+        color: #d4b68c;
+        text-transform: uppercase;
+        opacity: 0.9;
+      }
+      h1 {
+        font-size: clamp(25px, 5vw, 43px);
+        font-weight: 400;
+        letter-spacing: -0.04em;
+        margin: 12px 0 5px;
+        text-align: center;
+      }
+      .scene {
+        width: min(100%, 760px);
+        min-height: 540px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        gap: 12px;
+        margin: 12px auto 0;
+      }
+      .flower-wrap {
+        height: 470px;
+        position: relative;
+        min-width: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #flower3d {
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: pan-y;
+      }
+      .flower-glow {
+        position: absolute;
+        width: 60%;
+        height: 28%;
+        bottom: 8%;
+        border-radius: 50%;
+        background: rgba(207, 155, 100, 0.1);
+        filter: blur(35px);
+        pointer-events: none;
+      }
+      .flower-caption {
+        position: absolute;
+        bottom: 2%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #bda18b;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        pointer-events: none;
+      }
+      .envelope-area {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 440px;
+        perspective: 1200px;
+      }
+      .envelope {
+        position: relative;
+        width: min(100%, 330px);
+        height: 225px;
+        cursor: pointer;
+        filter: drop-shadow(0 22px 28px rgba(0, 0, 0, 0.36));
+        transform-style: preserve-3d;
+        transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .envelope:hover {
+        transform: translateY(-5px);
+      }
+      .env-back {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, #7b3444, #4d1e2d);
+        border: 1px solid rgba(226, 190, 135, 0.4);
+        border-radius: 5px;
+      }
+      .env-front {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(145deg, #8c3d4d, #642638);
+        clip-path: polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+        z-index: 4;
+        border-radius: 4px;
+      }
+      .env-left,
+      .env-right {
+        position: absolute;
+        inset: 0;
+        z-index: 3;
+      }
+      .env-left {
+        background: linear-gradient(145deg, #713044, #572131);
+        clip-path: polygon(0 0, 50% 56%, 0 100%);
+      }
+      .env-right {
+        background: linear-gradient(215deg, #783548, #4c1d2b);
+        clip-path: polygon(100% 0, 50% 56%, 100% 100%);
+      }
+      .env-flap {
+        position: absolute;
+        inset: 0 0 auto;
+        height: 62%;
+        z-index: 5;
+        transform-origin: top;
+        transform: rotateX(0);
+        transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
+        background: linear-gradient(160deg, #a35360, #713044);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        backface-visibility: hidden;
+      }
+      .seal {
+        position: absolute;
+        z-index: 7;
+        left: 50%;
+        top: 51%;
+        transform: translate(-50%, -50%);
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: radial-gradient(circle at 35% 30%, #e0bd7f, #9d6a3c 75%);
+        box-shadow:
+          0 3px 12px #2b1119,
+          inset 0 0 0 1px rgba(255, 239, 197, 0.5);
+        color: #542637;
+        font-family: Georgia, serif;
+        font-size: 24px;
+        transition:
+          opacity 0.35s,
+          transform 0.5s;
+      }
+      .env-label {
+        position: absolute;
+        z-index: 2;
+        bottom: 17px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        color: #e3c69d;
+        font-size: 10px;
+        letter-spacing: 0.24em;
+      }
+      .letter {
+        position: absolute;
+        z-index: 2;
+        left: 5%;
+        right: 5%;
+        bottom: 8px;
+        height: 205px;
+        padding: 24px 23px 20px;
+        background: linear-gradient(130deg, #fff8eb, #f0e1c8);
+        color: var(--ink);
+        border-radius: 3px;
+        box-shadow: 0 5px 24px rgba(0, 0, 0, 0.22);
+        overflow: auto;
+        opacity: 0;
+        transform: translateY(0) scale(0.96);
+        transform-origin: bottom;
+        transition:
+          transform 1s cubic-bezier(0.18, 0.8, 0.2, 1),
+          opacity 0.45s;
+        scrollbar-width: thin;
+        scrollbar-color: #b99a72 transparent;
+      }
+      .letter:before {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 1px solid rgba(157, 111, 71, 0.22);
+        pointer-events: none;
+      }
+      .letter h2 {
+        font-size: 21px;
+        font-weight: 600;
+        margin: 0 0 14px;
+        color: #713246;
+      }
+      .letter p {
+        font-size: 13px;
+        line-height: 2.05;
+        margin: 0 0 10px;
+        position: relative;
+      }
+      .letter .signature {
+        margin-top: 19px;
+        text-align: left;
+        color: #7a3445;
+        font-weight: 600;
+      }
+      .open .env-flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+      .open .seal {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+      }
+      .open .letter {
+        opacity: 1;
+        transform: translateY(-155px) scale(1.02);
+        z-index: 8;
+      }
+      .open .env-front,
+      .open .env-left,
+      .open .env-right {
+        z-index: 4;
+      }
+      .controls {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        margin-top: -3px;
+      }
+      .open-btn {
+        border: 1px solid rgba(216, 183, 124, 0.65);
+        background: linear-gradient(120deg, #8a3c4d, #612538);
+        color: #fff3e5;
+        padding: 12px 26px;
+        border-radius: 999px;
+        font: 500 13px Vazirmatn;
+        cursor: pointer;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+        transition: 0.25s;
+      }
+      .open-btn:hover {
+        transform: translateY(-2px);
+        border-color: #f0d7a7;
+      }
+      .hint {
+        font-size: 11px;
+        color: #bca89c;
+      }
+      .footer {
+        margin-top: auto;
+        padding-top: 32px;
+        color: #8f7b75;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-align: center;
+      }
+      @media (max-width: 650px) {
+        main {
+          padding: 24px 14px 26px;
+        }
+        .scene {
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+          min-height: unset;
+          margin-top: 8px;
+        }
+        .flower-wrap {
+          height: 310px;
+          width: min(100%, 390px);
+          order: 0;
+        }
+        .flower-caption {
+          bottom: -5%;
+        }
+        .envelope-area {
+          min-height: 300px;
+          width: 100%;
+          order: 1;
+          margin-top: -5px;
+        }
+        .envelope {
+          width: min(88vw, 330px);
+          height: 210px;
+        }
+        .letter {
+          height: 190px;
+          padding: 21px 19px;
+        }
+        .letter h2 {
+          font-size: 19px;
+        }
+        .letter p {
+          font-size: 12px;
+          line-height: 1.95;
+        }
+        .open .letter {
+          transform: translateY(-135px) scale(1.01);
+        }
+        .controls {
+          margin-top: 4px;
+        }
+      }
+      @media (max-width: 380px) {
+        .flower-wrap {
+          height: 270px;
+        }
+        .envelope {
+          height: 195px;
+        }
+        .letter {
+          height: 180px;
+          padding: 18px 16px;
+        }
+        .open .letter {
+          transform: translateY(-125px) scale(1);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *:before,
+        *:after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main>
+      <h1>برای بنیتام</h1>
+
+      <section class="scene" aria-label="گل سوسن و پاکت نامه">
+        <div class="flower-wrap">
+          <div class="flower-glow"></div>
+          <canvas id="flower3d" aria-label="گل سوسن سه‌بعدی"></canvas>
+          <div class="flower-caption">تقدیم با عشق</div>
+        </div>
+        <div class="envelope-area">
+          <div
+            class="envelope"
+            id="envelope"
+            role="button"
+            tabindex="0"
+            aria-label="باز کردن نامه"
+          >
+            <div class="env-back"></div>
+            <div class="letter" id="letter">
+              <h2>سلام اگوپگوریه من!</h2>
+              <p>خوشحالم از اینکه منو پذیرفتی.</p>
+              <p>
+                این نامه رو برای خوشگل‌ترین، گوگولی‌ترین و ناناسترین دختر
+                می‌نویسم؛ یعنی بنیتام.
+              </p>
+              <p>
+                بهترین اتفاق زندگیمه که با تو آشنا شدم. هر لحظه که می‌گذره،
+                بیشتر توی دلم شکوفه می‌زنی و بودنت توی زندگیم، دنیام رو از
+                تاریکی به روشنایی تغییر می‌ده.
+              </p>
+              <p>
+                از اینکه با همیم خیلی خوشحالم؛ لحظاتی که با هم سپری می‌کنیم،
+                بهترین لحظاتی‌ان که تا امروز تجربه کردم.
+              </p>
+              <p>دوستت دارم، عشقولیه من.</p>
+              <p class="signature">دوستدارت: معینتون</p>
+            </div>
+            <div class="env-left"></div>
+            <div class="env-right"></div>
+            <div class="env-front"></div>
+            <div class="env-flap"></div>
+            <div class="seal">M</div>
+            <div class="env-label">OPEN WHEN YOU'RE READY</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="controls">
+        <button class="open-btn" id="toggle">نامه رو باز کن</button>
+        <div class="hint" id="hint">
+          برای باز کردن پاکت، روی مهر یا دکمه بزن
+        </div>
+      </div>
+    </main>
+    <script type="module">
+      const envelope = document.getElementById("envelope");
+      const toggle = document.getElementById("toggle");
+      const hint = document.getElementById("hint");
+      let isOpen = false;
+      function setOpen(value) {
+        isOpen = value;
+        envelope.classList.toggle("open", isOpen);
+        toggle.textContent = isOpen ? "نامه رو ببند" : "نامه رو باز کن";
+        hint.textContent = isOpen
+          ? "نامه‌ات رو با آرامش بخون"
+          : "برای باز کردن پاکت، روی مهر یا دکمه بزن";
+      }
+      toggle.addEventListener("click", () => setOpen(!isOpen));
+      envelope.addEventListener("click", (e) => {
+        if (e.target.closest(".letter")) return;
+        setOpen(!isOpen);
+      });
+      envelope.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setOpen(!isOpen);
+        }
+      });
+
+      const canvas = document.querySelector("#flower3d");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let renderer,
+        scene,
+        camera,
+        flowerGroup,
+        petals = [],
+        stamens = [],
+        clock;
+      function makeFallback() {
+        canvas.style.display = "none";
+        const fallback = document.createElement("div");
+        fallback.style.cssText =
+          "font-size:125px;filter:drop-shadow(0 12px 18px #0008);line-height:1";
+        fallback.textContent = "✿";
+        canvas.parentElement.appendChild(fallback);
+      }
+      try {
+        const THREE = await import("three");
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+        camera.position.set(0, 0, 8.7);
+        renderer = new THREE.WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: "low-power",
+        });
+        renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.65));
+        renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.18;
+        scene.add(new THREE.AmbientLight(0xffe6d2, 1.5));
+        const key = new THREE.DirectionalLight(0xffe8c9, 3.2);
+        key.position.set(-3, 5, 6);
+        scene.add(key);
+        const rim = new THREE.PointLight(0xd99c70, 18, 14);
+        rim.position.set(3, 1, 3);
+        scene.add(rim);
+        flowerGroup = new THREE.Group();
+        scene.add(flowerGroup);
+        const gold = new THREE.MeshStandardMaterial({
+          color: 0xc9a45f,
+          roughness: 0.48,
+          metalness: 0.28,
+        });
+        const green = new THREE.MeshStandardMaterial({
+          color: 0x355d3b,
+          roughness: 0.72,
+        });
+        const stemCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, -3.3, 0),
+          new THREE.Vector3(0.05, -2.1, 0),
+          new THREE.Vector3(-0.06, -0.8, 0),
+          new THREE.Vector3(0, 0.1, 0),
+        ]);
+        const stem = new THREE.Mesh(
+          new THREE.TubeGeometry(stemCurve, 32, 0.045, 8, false),
+          green,
+        );
+        flowerGroup.add(stem);
+        function leaf(side, y, rot) {
+          const g = new THREE.Group();
+          g.position.set(0, y, 0);
+          g.rotation.z = rot;
+          const shape = new THREE.Shape();
+          shape.moveTo(0, 0);
+          shape.bezierCurveTo(
+            side * 0.55,
+            0.18,
+            side * 0.95,
+            0.68,
+            side * 1.35,
+            0.78,
+          );
+          shape.bezierCurveTo(side * 0.72, 0.2, side * 0.3, -0.08, 0, 0);
+          const geo = new THREE.ShapeGeometry(shape, 24);
+          const mesh = new THREE.Mesh(
+            geo,
+            new THREE.MeshStandardMaterial({
+              color: 0x426b43,
+              side: THREE.DoubleSide,
+              roughness: 0.8,
+            }),
+          );
+          mesh.position.z = 0.02;
+          g.add(mesh);
+          const vein = new THREE.Line(
+            new THREE.BufferGeometry().setFromPoints([
+              new THREE.Vector3(0, 0, 0.04),
+              new THREE.Vector3(side * 1.1, 0.63, 0.04),
+            ]),
+            new THREE.LineBasicMaterial({
+              color: 0x91a36b,
+              transparent: true,
+              opacity: 0.65,
+            }),
+          );
+          g.add(vein);
+          flowerGroup.add(g);
+        }
+        leaf(1, -2.2, 0.22);
+        leaf(-1, -1.45, -0.35);
+        leaf(1, -0.8, 0.52);
+
+        function petalGeometry(length, width, phase) {
+          const verts = [],
+            uv = [],
+            indices = [];
+          const rows = 42,
+            cols = 20;
+          for (let i = 0; i <= rows; i++) {
+            const t = i / rows;
+            const w =
+              width *
+              Math.pow(Math.sin(Math.PI * Math.pow(t, 0.83)), 0.72) *
+              (0.82 + 0.18 * t);
+            const centerY = length * t;
+            for (let j = 0; j <= cols; j++) {
+              const u = (j / cols) * 2 - 1;
+              const cup = 0.19 * u * u * Math.sin(Math.PI * t);
+              const arch = 0.17 * Math.sin(Math.PI * t);
+              const x = u * w * 0.5;
+              const y = centerY;
+              const z =
+                arch -
+                cup +
+                0.12 * Math.sin(t * Math.PI * 1.3 + phase) * Math.abs(u);
+              verts.push(x, y, z);
+              uv.push(j / cols, t);
+            }
+          }
+          for (let i = 0; i < rows; i++)
+            for (let j = 0; j < cols; j++) {
+              const a = i * (cols + 1) + j,
+                b = a + cols + 1;
+              indices.push(a, b, a + 1, b, b + 1, a + 1);
+            }
+          const geo = new THREE.BufferGeometry();
+          geo.setAttribute(
+            "position",
+            new THREE.Float32BufferAttribute(verts, 3),
+          );
+          geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+          geo.setIndex(indices);
+          geo.computeVertexNormals();
+          return geo;
+        }
+        const petalColors = [
+          0xf7e8d4, 0xf2d9c8, 0xfff0df, 0xeccbbd, 0xf8e4d3, 0xf4ddce,
+        ];
+        for (let i = 0; i < 6; i++) {
+          const angle = (i * Math.PI) / 3 + 0.12;
+          const group = new THREE.Group();
+          group.rotation.y = angle;
+          group.rotation.x = 0.15 + (i % 2) * 0.07;
+          group.rotation.z = i % 2 ? -0.08 : 0.05;
+          const mat = new THREE.MeshPhysicalMaterial({
+            color: petalColors[i],
+            roughness: 0.48,
+            metalness: 0,
+            side: THREE.DoubleSide,
+            clearcoat: 0.22,
+            clearcoatRoughness: 0.5,
+          });
+          const mesh = new THREE.Mesh(
+            petalGeometry(2.5 + (i % 2) * 0.13, 1.06 + (i % 3) * 0.06, i),
+            mat,
+          );
+          mesh.position.y = -0.12;
+          mesh.rotation.x = -0.12;
+          group.add(mesh);
+          // Fine raised central vein and paired branching veins.
+          const veinMat = new THREE.MeshBasicMaterial({
+            color: 0xc99c88,
+            transparent: true,
+            opacity: 0.48,
+          });
+          const mainPts = [];
+          for (let k = 0; k <= 24; k++) {
+            let t = k / 24;
+            mainPts.push(
+              new THREE.Vector3(
+                0,
+                2.38 * t,
+                0.075 + 0.12 * Math.sin(Math.PI * t),
+              ),
+            );
+          }
+          group.add(
+            new THREE.Mesh(
+              new THREE.TubeGeometry(
+                new THREE.CatmullRomCurve3(mainPts),
+                24,
+                0.009,
+                5,
+                false,
+              ),
+              veinMat,
+            ),
+          );
+          for (let side of [-1, 1])
+            for (let k = 0; k < 5; k++) {
+              const t = 0.28 + k * 0.115,
+                endY = t * 2.35;
+              const pts = [
+                new THREE.Vector3(0, endY, 0.08),
+                new THREE.Vector3(side * 0.19, endY + 0.08, 0.075),
+                new THREE.Vector3(side * 0.36, endY + 0.17, 0.045),
+              ];
+              group.add(
+                new THREE.Mesh(
+                  new THREE.TubeGeometry(
+                    new THREE.CatmullRomCurve3(pts),
+                    8,
+                    0.004,
+                    4,
+                    false,
+                  ),
+                  veinMat,
+                ),
+              );
+            }
+          flowerGroup.add(group);
+          petals.push({ group, base: group.rotation.clone(), index: i });
+        }
+        // Pistil and six graceful stamens with golden anthers.
+        const pistilCurve = new THREE.CatmullRomCurve3([
+          new THREE.Vector3(0, 0.1, 0.05),
+          new THREE.Vector3(0, 0.65, 0.1),
+          new THREE.Vector3(0.04, 1.2, 0.1),
+        ]);
+        flowerGroup.add(
+          new THREE.Mesh(
+            new THREE.TubeGeometry(pistilCurve, 20, 0.025, 7, false),
+            new THREE.MeshStandardMaterial({ color: 0x7d8b42, roughness: 0.5 }),
+          ),
+        );
+        const stigma = new THREE.Mesh(
+          new THREE.SphereGeometry(0.09, 16, 12),
+          new THREE.MeshStandardMaterial({ color: 0x9d8b4e, roughness: 0.5 }),
+        );
+        stigma.position.set(0.04, 1.2, 0.1);
+        flowerGroup.add(stigma);
+        for (let i = 0; i < 6; i++) {
+          const a = (i * Math.PI) / 3,
+            end = new THREE.Vector3(
+              Math.cos(a) * (0.55 + (i % 2) * 0.12),
+              0.65 + (i % 3) * 0.12,
+              0.35 + Math.sin(a) * 0.12,
+            );
+          const curve = new THREE.CatmullRomCurve3([
+            new THREE.Vector3(0, 0.15, 0.12),
+            new THREE.Vector3(Math.cos(a) * 0.2, 0.43, 0.22),
+            end,
+          ]);
+          const rod = new THREE.Mesh(
+            new THREE.TubeGeometry(curve, 18, 0.018, 6, false),
+            new THREE.MeshStandardMaterial({ color: 0xb7a05d, roughness: 0.5 }),
+          );
+          flowerGroup.add(rod);
+          const anther = new THREE.Mesh(
+            new THREE.CapsuleGeometry(0.045, 0.22, 4, 8),
+            gold,
+          );
+          anther.position.copy(end);
+          anther.rotation.z = -a * 0.35;
+          flowerGroup.add(anther);
+          stamens.push(rod);
+        }
+        // Tiny warm speckles around the throat, kept sparse and understated.
+        const dots = [];
+        for (let i = 0; i < 90; i++) {
+          const t = 0.18 + Math.random() * 0.55,
+            a = Math.random() * Math.PI * 2,
+            r = 0.14 + Math.random() * 0.28;
+          dots.push(
+            new THREE.Vector3(
+              Math.cos(a) * r,
+              1.95 * t,
+              Math.sin(a) * r + 0.09,
+            ),
+          );
+        }
+        const dotGeo = new THREE.BufferGeometry().setFromPoints(dots);
+        flowerGroup.add(
+          new THREE.Points(
+            dotGeo,
+            new THREE.PointsMaterial({
+              color: 0xb87c55,
+              size: 0.025,
+              transparent: true,
+              opacity: 0.62,
+            }),
+          ),
+        );
+        flowerGroup.position.y = -0.05;
+        flowerGroup.rotation.x = -0.12;
+        clock = new THREE.Clock();
+        const start = performance.now();
+        function resize() {
+          const w = canvas.clientWidth,
+            h = canvas.clientHeight;
+          if (!w || !h) return;
+          renderer.setSize(w, h, false);
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+        }
+        new ResizeObserver(resize).observe(canvas);
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+          const bloom = reduced
+            ? 1
+            : Math.min(1, Math.max(0, (performance.now() - start) / 2200));
+          petals.forEach(({ group, index }) => {
+            const target = 0.72 + Math.sin(index * 2.1) * 0.055;
+            group.rotation.x += (target * bloom - group.rotation.x) * 0.035;
+            group.rotation.z +=
+              (Math.sin(t * 0.7 + index) * 0.018 - group.rotation.z) * 0.025;
+          });
+          if (!reduced) {
+            flowerGroup.rotation.y = Math.sin(t * 0.22) * 0.12;
+            flowerGroup.rotation.z = Math.sin(t * 0.38) * 0.018;
+          }
+          renderer.render(scene, camera);
+        }
+        resize();
+        animate();
+      } catch (err) {
+        console.warn("3D flower fallback:", err);
+        makeFallback();
+      }
+    </script>
+  </body>
+</html>
